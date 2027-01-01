@@ -38,7 +38,7 @@ nav button[aria-pressed=true]{color:var(--ink);border-color:var(--hot);font-weig
 </style>
 <header><div class="top"><h1>ジェネリックX</h1><span id="date"></span><button type="button" id="plus" aria-expanded="false" aria-controls="panel">＋ サイト追加</button></div>
 <div id="mode" role="group" aria-label="タイムラインの種類"><button type="button" data-m="sel" aria-pressed="true">厳選</button><button type="button" data-m="auto" aria-pressed="false">自動</button></div>
-<nav id="tabs"><button type="button" data-t="all" aria-pressed="true">すべて</button><button type="button" data-t="blog" aria-pressed="false">ブログ</button><button type="button" data-t="talk" aria-pressed="false">話題</button><button type="button" data-t="geino" aria-pressed="false">芸能</button><button type="button" data-t="toushi" aria-pressed="false">投資</button><button type="button" data-t="news" aria-pressed="false">ニュース</button><button type="button" data-t="mine" aria-pressed="false">追加</button></nav><div id="panel" hidden><label for="url">追加したいページのURL</label><form id="add" novalidate><input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://"><button type="submit">次へ</button></form><p id="note" role="status"></p><ul id="sites"></ul></div></header>
+<nav id="tabs"><button type="button" data-t="all" aria-pressed="true">すべて</button><button type="button" data-t="blog" aria-pressed="false">ブログ</button><button type="button" data-t="talk" aria-pressed="false">話題</button><button type="button" data-t="geino" aria-pressed="false">芸能</button><button type="button" data-t="toushi" aria-pressed="false">投資</button><button type="button" data-t="news" aria-pressed="false">ニュース</button><button type="button" data-t="mine" aria-pressed="false">追加</button></nav><div id="panel" hidden><label for="url" id="lab">追加したいページのURL</label><form id="add" novalidate><input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://"><button type="submit">次へ</button></form><p id="note" role="status"></p><ul id="sites"></ul></div></header>
 <style>
 article{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;padding:13px 16px 4px;border-bottom:1px solid var(--line)}
 article:hover{background:var(--hov)}
@@ -71,10 +71,10 @@ const foot=l=>{const r=l.length-st.n;$('more').hidden=r<=0;$('up').textContent=r
 const draw=()=>{const l=list();$('feed').innerHTML=l.slice(0,st.n).map(post).join('')||`<p style="padding:24px 16px">${st.mode==='auto'&&!auto?'読み込み中です。':'まだ記事がありません。'}</p>`;foot(l);$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===st.mode));$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===st.tab))};
 // 自動タイムライン: 新しい日から順に、同じ日の中ではよく開く書き手を先にして1件ずつ交互に並べる
 let autoUpd='';
-const order=l=>{const days=new Map();for(const x of l){const k=(x.date||'').split('/').map(n=>n.padStart(2,'0')).join('');if(!days.has(k))days.set(k,new Map());const g=days.get(k);if(!g.has(x.source))g.set(x.source,[]);g.get(x.source).push(x)}
+const order=l=>{const days=new Map();for(const x of l){const k=(x.date||x.at||'').split('/').map(n=>n.padStart(2,'0')).join('');if(!days.has(k))days.set(k,new Map());const g=days.get(k);if(!g.has(x.source))g.set(x.source,[]);g.get(x.source).push(x)}
 return [...days].sort((a,b)=>a[0]<b[0]?1:-1).flatMap(([,g])=>{const q=[...g].sort((a,b)=>(fav[b[0]]||0)-(fav[a[0]]||0)).map(x=>x[1]),o=[];while(q.some(x=>x.length))for(const x of q)if(x.length)o.push(x.shift());return o})};
-const loadAuto=async()=>{if(auto)return;try{const d=await load('auto.json'),seen=new Set();auto=order([...own0,...d.posts]).map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));autoUpd=d.updated}catch(e){auto=null;if(st.mode==='auto')$('feed').innerHTML='<p style="padding:24px 16px">自動の記事を読み込めませんでした。ページを開き直してください。</p>';throw e}};
-const go=async m=>{st={mode:m,tab:st.tab,n:STEP,y:0};draw();scrollTo(0,0);if(m==='auto')try{await loadAuto();if(st.mode==='auto')draw()}catch(e){}};
+const loadAuto=async()=>{if(auto)return;try{const d=await load('auto.json'),seen=new Set();auto=order([...own0.filter(x=>x.tab!=='sel'),...d.posts]).map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));autoUpd=d.updated}catch(e){auto=null;if(st.mode==='auto')$('feed').innerHTML='<p style="padding:24px 16px">自動の記事を読み込めませんでした。ページを開き直してください。</p>';throw e}};
+const go=async m=>{st={mode:m,tab:st.tab,n:STEP,y:0};draw();panel();scrollTo(0,0);if(m==='auto')try{await loadAuto();if(st.mode==='auto')draw()}catch(e){}};
 $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===st.mode)return;go(b.dataset.m);keep()});
 const keep=()=>{st.y=scrollY;st.day=day;put(S,'asakan-pos',st)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st={mode:st.mode,tab:b.dataset.t,n:STEP,y:0};draw();scrollTo(0,0);keep()});
@@ -86,26 +86,27 @@ $('feed').addEventListener('error',e=>{if(e.target.className==='pic')e.target.re
 const load=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 // days.json: 新しい順の日付一覧。各日の記事は days/日付.json、最初の在庫は news.json
 Promise.all([load('news.json'),load('days.json').catch(()=>[]),load('mine.json').catch(()=>({posts:[]})),load('sites.json').catch(()=>[])]).then(async([d,days,mine,sites])=>{
-show(sites);own0=mine.posts||[];
+regs=sites;own0=mine.posts||[];panel();
 days=days.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort().reverse().slice(0,60);
 const ds=(await Promise.all(days.map(x=>load(`days/${x}.json`).catch(()=>null)))).filter(Boolean),seen=new Set();
 // 登録サイトの記事は、ほかの記事3件ごとに1件はさむ
-const rest=[...ds.flatMap(x=>x.posts||[]),...d.posts],own=[...(mine.posts||[])],mix=[];while(rest.length||own.length)mix.push(...own.splice(0,1),...rest.splice(0,3));
+const rest=[...ds.flatMap(x=>x.posts||[]),...d.posts],own=own0.filter(x=>x.tab!=='auto'),mix=[];while(rest.length||own.length)mix.push(...own.splice(0,1),...rest.splice(0,3));
 all=mix.map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));
 const top=ds[0]||d;day=top.date;upd=top.updated;const [y,m,a]=day.split('-').map(Number);$('date').textContent=`${m}月${a}日（${'日月火水木金土'[new Date(y,m-1,a).getDay()]}）`;
 const o=get(S,'asakan-pos');if(o.day===day&&o.n)st={mode:'sel',...o};else if(Date.now()-new Date(y,m-1,a)>4*864e5)st.mode='auto'; // 厳選が3日以上止まっていたら自動から
-draw();if(st.mode==='auto'){await loadAuto();draw()}if(st.y)scrollTo(0,st.y);
+draw();panel();if(st.mode==='auto'){await loadAuto();draw()}if(st.y)scrollTo(0,st.y);
 }).catch(()=>{$('feed').innerHTML='<p style="padding:24px 16px">記事を読み込めませんでした。ページを開き直してください。</p>'});
 // サイト追加: GitHub の Issue として送ると、Actions(add.yml)が記事を取って mine.json に足す
 const REPO='https://github.com/matsuissei/asakan',ask=t=>REPO+'/issues/new?title='+encodeURIComponent(t),say=t=>{$('note').textContent=t};
-const GUIDE='「次へ」を押すとGitHubが開きます。緑のボタンで送信すると、2〜3分後に「追加」タブへ並びます。';
+let regs=[];const GUIDE={sel:'サイトのトップページか、記事1本のURLを入れてください。新着を毎朝5件まで足します。',auto:'記事の一覧があるページのURLを入れてください。そのページの記事を1日4回読み取ります。'};
+const panel=()=>{const a=st.mode==='auto';$('lab').textContent=`「${a?'自動':'厳選'}」に追加するURL`;say(GUIDE[st.mode]+'「次へ」で開くGitHubの画面で送信すると、2〜3分後に反映されます。');show(regs.filter(x=>!x.tab||x.tab===st.mode))};
 const norm=v=>{v=v.trim();if(!v)return null;if(!/^https?:\/\//i.test(v)){if(/^[a-z][a-z0-9+.-]*:/i.test(v))return null;v='https://'+v}try{const u=new URL(v);if(!u.hostname.includes('.')||u.username)return null;u.hash='';return u.href}catch(e){return null}};
 function show(l){$('sites').replaceChildren(...l.map(x=>{const li=document.createElement('li'),d=document.createElement('div'),m=document.createElement('small'),b=document.createElement('a');
-d.textContent=x.name||x.url.replace(/^https?:\/\//,'').replace(/\/$/,'');m.textContent=x.note||'';d.append(m);b.href=ask('削除 '+x.url);b.target='_blank';b.rel='noopener';b.textContent='削除';li.append(d,b);return li}))}
-say(GUIDE);
+d.textContent=x.name||x.url.replace(/^https?:\/\//,'').replace(/\/$/,'');m.textContent=x.note||'';d.append(m);b.href=ask((x.tab==='auto'?'自動削除 ':'削除 ')+x.url);b.target='_blank';b.rel='noopener';b.textContent='削除';li.append(d,b);return li}))}
+panel();
 $('plus').addEventListener('click',()=>{const o=$('panel').hidden;$('panel').hidden=!o;$('plus').setAttribute('aria-expanded',o);$('plus').textContent=o?'閉じる':'＋ サイト追加';if(o)$('url').focus()});
 $('add').addEventListener('submit',e=>{e.preventDefault();const u=norm($('url').value);if(!u)return say('URLの形を確認してください。例：https://example.com/');
-const a=document.createElement('a');a.href=ask('追加 '+u);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();$('url').value='';say('GitHubで送信したら、2〜3分後にこのページを開き直してください。')});
+const a=document.createElement('a');a.href=ask((st.mode==='auto'?'自動追加 ':'追加 ')+u);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();$('url').value='';say('GitHubで送信したら、2〜3分後にこのページを開き直してください。')});
 }
 </script>
 </body></html>

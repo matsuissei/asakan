@@ -8,10 +8,11 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, os.path.dirname(__file__))
 from images import find
+from listing import articles
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST)
-PER_SITE, KEEP = 5, 600
+PER_SITE, KEEP = {"auto": 20}, 1000  # 「自動」は1回20件、そのほかは5件まで
 ADULT = re.compile(r"アダルト|エロ|AV女優|AV男優|無修正|18禁|FANZA|成人向け|熟女|巨乳|porn|hentai|xvideos|\bjav\b", re.I)
 RATING = re.compile(r"RTA-5042-1996-1400-1577-RTA|name=[\"']rating[\"'][^>]*content=[\"'](?:adult|mature|restricted)", re.I)
 
@@ -118,6 +119,21 @@ def look(url):
     return {**res, "items": [page]}
 
 
+def look_list(url):
+    """「自動」タブ用。送られた URL のページにある記事一覧を読む。なければ RSS を探す"""
+    raw, text, final = get(url)
+    got = feed(raw, final)
+    if got:
+        return {"name": got[0], "feed": "", "items": got[1], "adult": bool(ADULT.search(got[0]))}
+    head = " ".join((title_of(text), meta(text, "description"), meta(text, "og:site_name"), final))
+    res = {"name": meta(text, "og:site_name") or title_of(text) or urlsplit(final).hostname, "feed": "",
+           "items": articles(text, final), "adult": bool(ADULT.search(head) or RATING.search(text))}
+    if not res["items"] and not res["adult"]:
+        r = look(url)
+        res["items"] = r["items"] if r["feed"] else []
+    return res
+
+
 def load(p, d):
     try:
         return json.load(open(p, encoding="utf-8"))
@@ -127,38 +143,47 @@ def load(p, d):
 
 def main():
     sites, mine = load("sites.json", []), load("mine.json", {"posts": []})
-    seen, stamp, msg = {p["url"] for p in mine["posts"]}, f"{NOW.month}/{NOW.day}", ""
-    m = re.match(r"\s*(追加|削除)\s*(https?://\S+)\s*$", os.environ.get("TITLE", ""))
+    seen, stamp, msg = {(p.get("tab", ""), p["url"]) for p in mine["posts"]}, f"{NOW.month}/{NOW.day}", ""
+    m = re.match(r"\s*(自動)?(追加|削除)\s*(https?://\S+)\s*$", os.environ.get("TITLE", ""))
     if os.environ.get("TITLE") and not m:
         return "URLを読み取れませんでした。ページの追加欄からもう一度送ってください。"
-    targets = [s for s in sites if s.get("feed")]
+    only = os.environ.get("ONLY", "")
+    # tab がない登録は、分ける前に登録したもの。両方のタブに出す
+    targets = [s for s in sites if (s.get("feed") or (s.get("tab") == "auto" and s.get("ok"))) and (not only or s.get("tab") == only)]
     if m:
-        url = m.group(2).split("#")[0]
-        old = next((s for s in sites if s["url"] == url), None)
-        if m.group(1) == "削除":
-            sites = [s for s in sites if s["url"] != url]
-            mine["posts"] = [p for p in mine["posts"] if p.get("site") != url]
+        url, tab = m.group(3).split("#")[0], "auto" if m.group(1) else "sel"
+        same = lambda x, k: x.get(k) == url and (x.get("tab", "") == tab or ("tab" not in x and tab == "sel"))
+        old = next((s for s in sites if same(s, "url")), None)
+        if m.group(2) == "削除":
+            sites = [s for s in sites if not same(s, "url")]
+            mine["posts"] = [p for p in mine["posts"] if not same(p, "site")]
             targets, msg = [], "削除しました。"
         else:
             if not old:
-                old = {"url": url, "added": NOW.date().isoformat()}
+                old = {"url": url, "tab": tab, "added": NOW.date().isoformat()}
                 sites.insert(0, old)
             targets = [old]
     new = []
     for s in targets:
+        t, is_auto = s.get("tab", ""), s.get("tab") == "auto"
         try:
-            r = look(s.get("feed") or s["url"])
+            r = look_list(s["url"]) if is_auto else look(s.get("feed") or s["url"])
             bad = r["adult"] or sum(bool(ADULT.search(i["title"])) for i in r["items"][:10]) >= 2
             if bad:
-                s["note"], s["feed"] = "アダルト系のため対象外です", ""
+                s["note"], s["feed"], s["ok"] = "アダルト系のため対象外です", "", False
                 continue
+            if is_auto and not r["items"]:
+                s["note"] = "エラー: 記事の一覧が見つかりませんでした"
+                continue
+            s["ok"] = True
             s["name"], s["feed"] = s.get("name") or r["name"][:60], r["feed"]
-            items = [i for i in r["items"] if i["url"] not in seen][:PER_SITE]
+            items = [i for i in r["items"] if (t, i["url"]) not in seen and not ADULT.search(i["title"])][:PER_SITE.get(t, 5)]
             for i in items:
-                seen.add(i["url"])
-                new.append({"k": "mine", "source": s["name"], "via": "", "sum": "", "site": s["url"], **i})
+                seen.add((t, i["url"]))
+                new.append({"k": "mine", "source": s["name"], "via": "", "sum": "", "site": s["url"], **({"tab": t} if t else {}),
+                            "at": f"{NOW.year}/{NOW.month}/{NOW.day}", **i})
             s["note"] = f"{stamp} に{len(items)}件追加" if items else f"{stamp} 新着なし"
-            if not r["feed"]:
+            if not r["feed"] and not is_auto:
                 s["note"] = "このページを1件追加済み"
         except Exception as e:
             s["note"] = f"{stamp} 読み込めませんでした"

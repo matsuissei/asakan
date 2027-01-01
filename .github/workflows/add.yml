@@ -4,7 +4,12 @@ on:
     types: [opened]
   schedule:
     - cron: "17 21 * * *"  # 毎朝6時17分(日本時間)に登録サイトの新着を取る
+    - cron: "27 3,8,12 * * *"  # 昼・夕・夜は「自動」に登録したサイトだけ
   workflow_dispatch:
+    inputs:
+      title:
+        description: "例: 自動追加 https://example.com/"
+        default: ""
 permissions:
   contents: write
   issues: write
@@ -17,7 +22,8 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
-      TITLE: ${{ github.event.issue.title }}
+      TITLE: ${{ github.event.issue.title || inputs.title }}
+      ONLY: ${{ github.event.schedule == '27 3,8,12 * * *' && 'auto' || '' }}
       NUMBER: ${{ github.event.issue.number }}
       RESULT: /tmp/result.txt
     steps:
