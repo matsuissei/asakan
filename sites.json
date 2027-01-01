@@ -1,5 +1,11 @@
 [
  {
+  "url": "https://example.com/",
+  "tab": "auto",
+  "added": "2027-01-01",
+  "note": "エラー: 記事の一覧が見つかりませんでした"
+ },
+ {
   "url": "https://dailyportalz.jp/",
   "tab": "auto",
   "added": "2027-01-01",
