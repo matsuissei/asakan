@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>わたしの朝刊</title>
+<title>ジェネリックX</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-mobile-web-app-title" content="わたしの朝刊">
+<meta name="apple-mobile-web-app-title" content="ジェネリックX">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#16130f;--sub:#68625c;--line:#ebe8e5;--hot:#c8321a;--hov:#faf8f6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--ink:#ece9e6;--sub:#8d8781;--line:#2b2826;--hot:#ff7d5c;--hov:#0e0c0b}}
@@ -21,12 +21,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 16px 0}
 h1{font-size:19px;font-weight:800}#date{font-size:13px;color:var(--sub);margin-right:auto}
+#plus{min-height:44px;font-size:14px;font-weight:700;color:var(--hot);flex:none}
+#panel{padding:14px 16px;border-top:1px solid var(--line);max-height:70vh;overflow:auto}
+#panel form{display:flex;gap:8px;margin-top:6px}
+#panel label{font-weight:700}#url{flex:1;min-height:44px;font:16px/1.3 inherit;font-family:inherit;color:var(--ink);background:var(--hov);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+#panel form button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700;flex:none}
+#note{font-size:13px;color:var(--sub);margin-top:8px}
+#sites{list-style:none;margin:8px 0 0;padding:0}#sites li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}
+#sites div{flex:1;font-size:14px;overflow-wrap:anywhere}#sites small{display:block;color:var(--sub);font-size:13px}#sites a{display:flex;align-items:center;min-height:44px;padding:0 6px;font-size:13px;color:var(--hot);flex:none}
 nav{display:flex}nav button{flex:1 1 auto}
 nav button{min-height:46px;font-size:14px;color:var(--sub);font-weight:600;border-bottom:3px solid transparent}
 nav button[aria-pressed=true]{color:var(--ink);border-color:var(--hot);font-weight:800}
 </style>
-<header><div class="top"><h1>わたしの朝刊</h1><span id="date"></span></div>
-<nav id="tabs"><button type="button" data-t="all" aria-pressed="true">すべて</button><button type="button" data-t="blog" aria-pressed="false">ブログ</button><button type="button" data-t="talk" aria-pressed="false">話題</button><button type="button" data-t="geino" aria-pressed="false">芸能</button><button type="button" data-t="toushi" aria-pressed="false">投資</button><button type="button" data-t="news" aria-pressed="false">ニュース</button><button type="button" data-t="mine" aria-pressed="false">追加</button></nav></header>
+<header><div class="top"><h1>ジェネリックX</h1><span id="date"></span><button type="button" id="plus" aria-expanded="false" aria-controls="panel">＋ サイト追加</button></div>
+<nav id="tabs"><button type="button" data-t="all" aria-pressed="true">すべて</button><button type="button" data-t="blog" aria-pressed="false">ブログ</button><button type="button" data-t="talk" aria-pressed="false">話題</button><button type="button" data-t="geino" aria-pressed="false">芸能</button><button type="button" data-t="toushi" aria-pressed="false">投資</button><button type="button" data-t="news" aria-pressed="false">ニュース</button><button type="button" data-t="mine" aria-pressed="false">追加</button></nav><div id="panel" hidden><label for="url">追加したいページのURL</label><form id="add" novalidate><input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://"><button type="submit">次へ</button></form><p id="note" role="status"></p><ul id="sites"></ul></div></header>
 <style>
 article{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;padding:13px 16px 4px;border-bottom:1px solid var(--line)}
 article:hover{background:var(--hov)}
@@ -65,13 +73,26 @@ addEventListener('pagehide',keep);
 $('feed').addEventListener('error',e=>{if(e.target.className==='pic')e.target.remove()},true);
 const load=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 // days.json: 新しい順の日付一覧。各日の記事は days/日付.json、最初の在庫は news.json
-Promise.all([load('news.json'),load('days.json').catch(()=>[])]).then(async([d,days])=>{
+Promise.all([load('news.json'),load('days.json').catch(()=>[]),load('mine.json').catch(()=>({posts:[]})),load('sites.json').catch(()=>[])]).then(async([d,days,mine,sites])=>{
+show(sites);
 days=days.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort().reverse().slice(0,60);
 const ds=(await Promise.all(days.map(x=>load(`days/${x}.json`).catch(()=>null)))).filter(Boolean),seen=new Set();
-all=[...ds.flatMap(x=>x.posts||[]),...d.posts].map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));
+// 登録サイトの記事は、ほかの記事3件ごとに1件はさむ
+const rest=[...ds.flatMap(x=>x.posts||[]),...d.posts],own=[...(mine.posts||[])],mix=[];while(rest.length||own.length)mix.push(...own.splice(0,1),...rest.splice(0,3));
+all=mix.map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));
 const top=ds[0]||d;day=top.date;upd=top.updated;const [y,m,a]=day.split('-').map(Number);$('date').textContent=`${m}月${a}日（${'日月火水木金土'[new Date(y,m-1,a).getDay()]}）`;
 const o=get(S,'asakan-pos');if(o.day===day&&o.n)st=o;draw();if(st.y)scrollTo(0,st.y);
 }).catch(()=>{$('feed').innerHTML='<p style="padding:24px 16px">記事を読み込めませんでした。ページを開き直してください。</p>'});
+// サイト追加: GitHub の Issue として送ると、Actions(add.yml)が記事を取って mine.json に足す
+const REPO='https://github.com/matsuissei/asakan',ask=t=>REPO+'/issues/new?title='+encodeURIComponent(t),say=t=>{$('note').textContent=t};
+const GUIDE='「次へ」を押すとGitHubが開きます。緑のボタンで送信すると、2〜3分後に「追加」タブへ並びます。';
+const norm=v=>{v=v.trim();if(!v)return null;if(!/^https?:\/\//i.test(v)){if(/^[a-z][a-z0-9+.-]*:/i.test(v))return null;v='https://'+v}try{const u=new URL(v);if(!u.hostname.includes('.')||u.username)return null;u.hash='';return u.href}catch(e){return null}};
+function show(l){$('sites').replaceChildren(...l.map(x=>{const li=document.createElement('li'),d=document.createElement('div'),m=document.createElement('small'),b=document.createElement('a');
+d.textContent=x.name||x.url.replace(/^https?:\/\//,'').replace(/\/$/,'');m.textContent=x.note||'';d.append(m);b.href=ask('削除 '+x.url);b.target='_blank';b.rel='noopener';b.textContent='削除';li.append(d,b);return li}))}
+say(GUIDE);
+$('plus').addEventListener('click',()=>{const o=$('panel').hidden;$('panel').hidden=!o;$('plus').setAttribute('aria-expanded',o);$('plus').textContent=o?'閉じる':'＋ サイト追加';if(o)$('url').focus()});
+$('add').addEventListener('submit',e=>{e.preventDefault();const u=norm($('url').value);if(!u)return say('URLの形を確認してください。例：https://example.com/');
+const a=document.createElement('a');a.href=ask('追加 '+u);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();$('url').value='';say('GitHubで送信したら、2〜3分後にこのページを開き直してください。')});
 }
 </script>
 </body></html>

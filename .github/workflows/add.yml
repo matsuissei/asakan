@@ -1,0 +1,43 @@
+name: サイトを追加する
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "17 21 * * *"  # 毎朝6時17分(日本時間)に登録サイトの新着を取る
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  pages: write
+jobs:
+  add:
+    # 公開リポジトリなので、本人が出した依頼だけを受け付ける
+    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: ${{ github.event.issue.title }}
+      NUMBER: ${{ github.event.issue.number }}
+      RESULT: /tmp/result.txt
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/add.py
+            python3 tools/images.py mine.json
+            git add sites.json mine.json
+            git diff --cached --quiet && break
+            git commit -qm "登録サイトを更新"
+            git push && break
+            sleep $((i * 3))
+          done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      - if: always() && github.event_name == 'issues'
+        run: |
+          test -s "$RESULT" || echo "処理に失敗しました。もう一度試してください。" > "$RESULT"
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RESULT"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
