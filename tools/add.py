@@ -13,7 +13,9 @@ from listing import articles, weak
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST)
 PER_SITE, KEEP = {"auto": 20}, 1000  # 「自動」は1回20件、そのほかは5件まで
-ADULT = re.compile(r"アダルト|エロ|AV女優|AV男優|無修正|18禁|FANZA|成人向け|熟女|巨乳|porn|hentai|xvideos|\bjav\b", re.I)
+# 性的な内容を表す言葉。職業名(WORK)だけでは止めない。AV女優の日常ブログなどは載せられる
+ADULT = re.compile(r"アダルト|エロ(?!イカ|ール)|無修正|18禁|FANZA|MGS動画|成人向け|熟女|巨乳|爆乳|中出し|素人ナンパ|ハメ撮り|porn|hentai|xvideos|\bjav\b", re.I)
+WORK = re.compile(r"AV女優|AV男優|セクシー女優|AVデビュー", re.I)
 RATING = re.compile(r"RTA-5042-1996-1400-1577-RTA|name=[\"']rating[\"'][^>]*content=[\"'](?:adult|mature|restricted)", re.I)
 
 
@@ -91,15 +93,24 @@ def feed(raw, base):
     return name, out
 
 
+def sexual(name, desc="", url="", text="", items=()):
+    """アダルト中心のサイトか。名前・URL・成人向けの目印・見出しの割合で見る"""
+    top = [i["title"] for i in items[:10]]
+    hit, work = sum(bool(ADULT.search(t)) for t in top), sum(bool(ADULT.search(t) or WORK.search(t)) for t in top)
+    return bool(ADULT.search(f"{name} {url}") or RATING.search(text)
+                or len({m.lower() for m in ADULT.findall(desc)}) >= 2
+                or hit >= 3 or (len(top) >= 3 and work * 2 >= len(top)))
+
+
 def look(url):
     """URL を開き、{name, feed, items} を返す。items はフィードの記事か、そのページ自身"""
     raw, text, final = get(url)
     got = feed(raw, final)
     if got:
-        return {"name": got[0], "feed": final, "items": got[1], "adult": bool(ADULT.search(got[0]))}
+        return {"name": got[0], "feed": final, "items": got[1], "adult": sexual(got[0], items=got[1])}
     name = meta(text, "og:site_name") or title_of(text) or urlsplit(final).hostname
-    head = " ".join((title_of(text), meta(text, "description"), meta(text, "og:site_name"), final))
-    res = {"name": name, "feed": "", "items": [], "adult": bool(ADULT.search(head) or RATING.search(text))}
+    head = title_of(text) + " " + meta(text, "og:site_name")
+    res = {"name": name, "feed": "", "items": [], "adult": sexual(head, meta(text, "description"), final, text)}
     page = {"title": meta(text, "og:title") or title_of(text) or final, "url": final,
             "date": day(meta(text, "article:published_time")), "img": find(text, final)}
     path = urlsplit(final).path.strip("/")
@@ -124,10 +135,10 @@ def look_list(url):
     raw, text, final = get(url)
     got = feed(raw, final)
     if got:
-        return {"name": got[0], "feed": "", "items": got[1], "adult": bool(ADULT.search(got[0]))}
-    head = " ".join((title_of(text), meta(text, "description"), meta(text, "og:site_name"), final))
+        return {"name": got[0], "feed": "", "items": got[1], "adult": sexual(got[0], items=got[1])}
+    head = title_of(text) + " " + meta(text, "og:site_name")
     res = {"name": meta(text, "og:site_name") or title_of(text) or urlsplit(final).hostname, "feed": "",
-           "items": articles(text, final), "adult": bool(ADULT.search(head) or RATING.search(text))}
+           "items": articles(text, final), "adult": sexual(head, meta(text, "description"), final, text)}
     if weak(res["items"]) and not res["adult"]:
         r = look(url)  # RSS があればそちらを使う。なければ、題名が記事らしいときだけ残す
         few = res["items"] if sum(len(i["title"]) for i in res["items"]) >= 15 * max(1, len(res["items"])) else []
@@ -169,7 +180,7 @@ def main():
         t, is_auto = s.get("tab", ""), s.get("tab") == "auto"
         try:
             r = look_list(s["url"]) if is_auto else look(s.get("feed") or s["url"])
-            bad = r["adult"] or sum(bool(ADULT.search(i["title"])) for i in r["items"][:10]) >= 2
+            bad = r["adult"] or sexual(r["name"], items=r["items"])
             if bad:
                 s["note"], s["feed"], s["ok"] = "アダルト系のため対象外です", "", False
                 continue
