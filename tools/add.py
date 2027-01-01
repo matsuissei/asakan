@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 
 sys.path.insert(0, os.path.dirname(__file__))
 from images import find
-from listing import articles
+from listing import articles, weak
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(JST)
@@ -128,9 +128,10 @@ def look_list(url):
     head = " ".join((title_of(text), meta(text, "description"), meta(text, "og:site_name"), final))
     res = {"name": meta(text, "og:site_name") or title_of(text) or urlsplit(final).hostname, "feed": "",
            "items": articles(text, final), "adult": bool(ADULT.search(head) or RATING.search(text))}
-    if not res["items"] and not res["adult"]:
-        r = look(url)
-        res["items"] = r["items"] if r["feed"] else []
+    if weak(res["items"]) and not res["adult"]:
+        r = look(url)  # RSS があればそちらを使う。なければ、題名が記事らしいときだけ残す
+        few = res["items"] if sum(len(i["title"]) for i in res["items"]) >= 15 * max(1, len(res["items"])) else []
+        res["items"] = r["items"] if r["feed"] else few
     return res
 
 

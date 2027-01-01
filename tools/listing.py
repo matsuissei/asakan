@@ -43,6 +43,14 @@ class Links(HTMLParser):
             self.a["text"].append(s)
 
 
+GUIDE = re.compile(r"特定商取引|プライバシー|利用規約|お問い?合わ?せ|運営会社|会社概要|情報収集|ログイン|会員登録|^.{0,12}(ページ|一覧)へ$|はげます会|ヘルプ|サイトマップ|広告掲載")
+
+
+def weak(items):
+    """件数が少なく題名も短いときは、記事の一覧ではなく案内リンクの可能性が高い"""
+    return len(items) < 5 or sum(len(i["title"]) for i in items) / len(items) < 12
+
+
 def shape(u):
     """同じ型の URL をまとめるための形。/archives/123.html → /archives/*.html"""
     seg = [s for s in u.path.split("/") if s]
@@ -65,7 +73,7 @@ def articles(text, base):
             continue
         if re.search(r"/(tag|tags|category|categories|author|page|search|login|about|contact|privacy)(/|$)", u.path, re.I):
             continue
-        if NOT_TITLE.match(title) or len(title) < 6:
+        if NOT_TITLE.match(title) or GUIDE.search(title) or len(title) < 6:
             title = ""
         g = groups[shape(u)]
         old = g.get(url, ("", False))
