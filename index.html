@@ -48,9 +48,13 @@ article{padding-bottom:13px}
 .pic{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-top:10px}
 .done h2,.done .s,.done .pic{opacity:.5}
 footer{padding:20px 16px 48px;text-align:center}footer p{font-size:13px;color:var(--sub);margin-top:12px}
+#sweep{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;min-height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+#sweep[hidden]{display:none}#sweep.undo{background:var(--bg);color:var(--hot);border:1.5px solid var(--hot)}
+footer{padding-bottom:96px!important}
 #more{width:100%;min-height:50px;border-radius:25px;border:1px solid var(--line);font-weight:700;color:var(--hot)}#more:hover{background:var(--hov)}
 </style>
 <main id="feed"><p style="padding:24px 16px">読み込み中です。</p></main>
+<button type="button" id="sweep" hidden></button>
 <footer><button type="button" id="more" hidden>もっと見る</button><p id="up"></p></footer>
 </div>
 <script>
@@ -74,17 +78,32 @@ const order=l=>{const days=new Map();for(const x of l){const k=(x.date||x.at||''
 return [...days].sort((a,b)=>a[0]<b[0]?1:-1).flatMap(([,g])=>{const q=[...g].sort((a,b)=>(fav[b[0]]||0)-(fav[a[0]]||0)).map(x=>x[1]),o=[];while(q.some(x=>x.length))for(const x of q)if(x.length)o.push(x.shift());return o})};
 const loadAuto=async()=>{if(auto)return;try{const d=await load('auto.json'),seen=new Set();auto=order([...own0,...d.posts]).map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));autoUpd=d.updated}catch(e){auto=null;if(st.mode==='auto')$('feed').innerHTML='<p style="padding:24px 16px">自動の記事を読み込めませんでした。ページを開き直してください。</p>';throw e}};
 const keep=()=>{st.y=scrollY;st.day=day;put(S,'asakan-pos',st)};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st={mode:st.mode,tab:b.dataset.t,n:STEP,y:0};draw();scrollTo(0,0);keep()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st={mode:st.mode,tab:b.dataset.t,n:STEP,y:0};forget();draw();scrollTo(0,0);keep()});
 $('more').addEventListener('click',()=>{const l=list();$('feed').insertAdjacentHTML('beforeend',l.slice(st.n,st.n+STEP).map(post).join(''));st.n+=STEP;foot(l);keep()});
 $('feed').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const p=a.closest('article');const w=p.querySelector('.who b').textContent;if(!read[p.dataset.id]){fav[w]=(fav[w]||0)+1;put(L,'asakan-fav',fav)}read[p.dataset.id]=1;p.classList.add('done');put(L,'asakan-read',read);keep()});
 addEventListener('pagehide',keep);
 // 左スワイプで消す。消した分は次の記事を足して、表示件数を保つ
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const drop=e=>{if(e.dataset.out)return;e.dataset.out=1;gone[e.dataset.id]=1;put(L,'asakan-gone',gone);
+const drop=e=>{if(e.dataset.out)return;forget();e.dataset.out=1;gone[e.dataset.id]=1;put(L,'asakan-gone',gone);
 const l=list(),x=l[st.n-1];if(x)$('feed').insertAdjacentHTML('beforeend',post(x));foot(l);keep();
 const end=()=>{e.remove();if(!$('feed').children.length)draw()};if(calm)return end();
 e.style.transition='transform .18s ease-out,opacity .18s';e.style.transform='translateX(-110%)';e.style.opacity=0;
-setTimeout(()=>{e.style.height=e.offsetHeight+'px';e.style.overflow='hidden';e.offsetHeight;e.style.transition='height .16s,padding .16s';e.style.height=e.style.paddingTop=e.style.paddingBottom=0;setTimeout(end,170)},180)};
+setTimeout(()=>{e.style.height=e.offsetHeight+'px';e.style.overflow='hidden';e.offsetHeight;e.style.transition='height .16s,padding .16s';e.style.height=e.style.paddingTop=e.style.paddingBottom=0;setTimeout(()=>{end();soon()},170)},180)};
+// 画面より上に流れた記事をまとめて消す。消した直後だけ、同じボタンで元に戻せる
+let undo=null,tick=0;
+const over=()=>{const y=document.querySelector('header').getBoundingClientRect().bottom,o=[];for(const e of $('feed').querySelectorAll('article')){if(e.dataset.out)continue;if(e.getBoundingClientRect().bottom>y+1)break;o.push(e)}return o};
+const bar=()=>{tick=0;const b=$('sweep');if(undo)return;const n=over().length;b.hidden=n<3;b.className='';b.textContent=`ここより上の${n}件を消す`};
+const soon=()=>{if(!tick)tick=requestAnimationFrame(bar)};
+const forget=()=>{if(undo){clearTimeout(undo.timer);undo=null}soon()};
+addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);
+$('sweep').addEventListener('click',()=>{
+if(undo){const u=undo;clearTimeout(u.timer);undo=null;u.ids.forEach(i=>delete gone[i]);put(L,'asakan-gone',gone);st.n=u.n;draw();const a=[...$('feed').children].find(e=>e.dataset.id===u.id);scrollTo(0,a?scrollY+a.getBoundingClientRect().top-u.t:u.y);keep();soon();return}
+const o=over();if(!o.length)return;const ids=o.map(e=>e.dataset.id),next=o[o.length-1].nextElementSibling,t=next?next.getBoundingClientRect().top:0,u={ids,n:st.n,y:scrollY,t,id:next?next.dataset.id:''};
+ids.forEach(i=>gone[i]=1);put(L,'asakan-gone',gone);o.forEach(e=>e.remove());
+const l=list(),have=$('feed').querySelectorAll('article:not([data-out])').length;st.n=Math.max(STEP,have);
+$('feed').insertAdjacentHTML('beforeend',l.slice(have,st.n).map(post).join(''));foot(l);if(!l.length)draw();
+scrollTo(0,next?scrollY+next.getBoundingClientRect().top-t:0);keep();
+u.timer=setTimeout(forget,6000);undo=u;const b=$('sweep');b.className='undo';b.hidden=false;b.textContent=`${ids.length}件を消しました　元に戻す`});
 let sw=null,moved=false;
 const back=()=>{if(sw&&sw.on){const e=sw.e;e.style.transition='transform .18s,opacity .18s';e.style.transform=e.style.opacity=''}sw=null};
 $('feed').addEventListener('pointerdown',e=>{moved=false;const a=e.target.closest('article');if(a&&e.isPrimary&&e.button===0&&!a.dataset.out)sw={e:a,x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,on:false}});
