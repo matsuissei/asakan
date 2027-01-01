@@ -1,5 +1,14 @@
 [
  {
+  "url": "http://bipblog.com/",
+  "tab": "sel",
+  "added": "2027-01-02",
+  "ok": true,
+  "name": "BIPブログ",
+  "feed": "http://bipblog.com/index.rdf",
+  "note": "1/2 に5件追加"
+ },
+ {
   "url": "https://0matome.com/c/movies_and_images.html",
   "added": "2027-01-01",
   "note": "1/1 読み込めませんでした"
