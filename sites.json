@@ -1,11 +1,5 @@
 [
  {
-  "url": "https://example.com/",
-  "tab": "auto",
-  "added": "2027-01-01",
-  "note": "エラー: 記事の一覧が見つかりませんでした"
- },
- {
   "url": "https://togetter.com/hot",
   "tab": "auto",
   "added": "2027-01-01",
