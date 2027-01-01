@@ -3,13 +3,16 @@ import glob, html, json, re, concurrent.futures as cf
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
+# サイト共通の画像で、記事の中身と関係がないもの
+SKIP = ("anond.hatelabo.jp/assets/",)
+
 def find(text, base):
     for tag in re.findall(r"<meta\b[^>]*>", text, re.I):
         if re.search(r"""(?:property|name)\s*=\s*["']?(?:og:image|twitter:image)["'\s>]""", tag, re.I):
             m = re.search(r"""content\s*=\s*(?:"([^"]*)"|'([^']*)')""", tag, re.I)
             if m:
                 u = urljoin(base, html.unescape(m.group(1) or m.group(2) or "").strip())
-                if u.startswith("https://"):
+                if u.startswith("https://") and not any(x in u for x in SKIP):
                     return u
     return ""
 
