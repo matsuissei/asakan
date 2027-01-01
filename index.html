@@ -29,19 +29,17 @@ h1{font-size:19px;font-weight:800}#date{font-size:13px;color:var(--sub);margin-r
 #note{font-size:13px;color:var(--sub);margin-top:8px}
 #sites{list-style:none;margin:8px 0 0;padding:0}#sites li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}
 #sites div{flex:1;font-size:14px;overflow-wrap:anywhere}#sites small{display:block;color:var(--sub);font-size:13px}#sites a{display:flex;align-items:center;min-height:44px;padding:0 6px;font-size:13px;color:var(--hot);flex:none}
-#mode{display:flex;margin:2px 16px 4px;padding:3px;border-radius:14px;background:var(--line)}
-#mode button{flex:1;min-height:38px;border-radius:11px;font-size:14px;font-weight:700;color:var(--sub)}
-#mode button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 nav{display:flex}nav button{flex:1 1 auto}
 nav button{min-height:46px;font-size:14px;color:var(--sub);font-weight:600;border-bottom:3px solid transparent}
 nav button[aria-pressed=true]{color:var(--ink);border-color:var(--hot);font-weight:800}
 </style>
 <header><div class="top"><h1>ジェネリックX</h1><span id="date"></span><button type="button" id="plus" aria-expanded="false" aria-controls="panel">＋ サイト追加</button></div>
-<div id="mode" role="group" aria-label="タイムラインの種類"><button type="button" data-m="sel" aria-pressed="true">厳選</button><button type="button" data-m="auto" aria-pressed="false">自動</button></div>
 <nav id="tabs"><button type="button" data-t="all" aria-pressed="true">すべて</button><button type="button" data-t="blog" aria-pressed="false">ブログ</button><button type="button" data-t="talk" aria-pressed="false">話題</button><button type="button" data-t="geino" aria-pressed="false">芸能</button><button type="button" data-t="toushi" aria-pressed="false">投資</button><button type="button" data-t="news" aria-pressed="false">ニュース</button><button type="button" data-t="mine" aria-pressed="false">追加</button></nav><div id="panel" hidden><label for="url" id="lab">追加したいページのURL</label><form id="add" novalidate><input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://"><button type="submit">次へ</button></form><p id="note" role="status"></p><ul id="sites"></ul></div></header>
 <style>
 article{display:grid;grid-template-columns:42px minmax(0,1fr);gap:11px;padding:13px 16px 4px;border-bottom:1px solid var(--line)}
 article:hover{background:var(--hov)}
+article{touch-action:pan-y;-webkit-user-select:none;user-select:none}#feed{overflow:hidden}
+article a{-webkit-user-drag:none}
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
 .who{display:flex;gap:6px;white-space:nowrap}.who b{overflow:hidden;text-overflow:ellipsis}.who span{color:var(--sub);flex:none}
 h2{font-size:16px;line-height:1.45;font-weight:700;margin-top:1px}
@@ -66,21 +64,39 @@ const cols=['#b5432c','#8a4f7d','#3f6b57','#7a5a2e','#4d5a86','#96394f'];
 const when=d=>{if(!d)return'';const [y,m,a]=d.split('/');return y===day.slice(0,4)||(+m===12&&+y===day.slice(0,4)-1)?`${m}月${a}日`:`${y}年${m}月`};
 const post=x=>{const n=x.source,c=cols[[...n].reduce((a,ch)=>a+ch.codePointAt(0),0)%cols.length];
 return `<article data-id="${esc(x.id)}" class="${read[x.id]?'done':''}"><div class="av" style="background:${c}" aria-hidden="true">${esc([...n][0])}</div><div><p class="who"><b>${esc(n)}</b><span>${[x.via,when(x.date)].filter(Boolean).map(esc).join('・')}</span></p><a href="${href(x.url)}" target="_blank" rel="noopener"><h2>${esc(x.title)}</h2>${x.sum?`<p class="s">${esc(x.sum)}</p>`:''}${/^https:\/\//.test(x.img||'')?`<img class="pic" src="${esc(x.img)}" alt="" loading="lazy" decoding="async">`:''}</a></div></article>`};
-const list=()=>(st.mode==='auto'?auto||[]:all).filter(x=>st.tab==='all'||x.k===st.tab);
+const gone=get(L,'asakan-gone');
+const list=()=>(st.mode==='auto'?auto||[]:all).filter(x=>!gone[x.id]&&(st.tab==='all'||x.k===st.tab));
 const foot=l=>{const r=l.length-st.n;$('more').hidden=r<=0;$('up').textContent=r>0?`残り${r}件`:`ここまでで全部です。${st.mode==='auto'?autoUpd:upd}に更新。`};
-const draw=()=>{const l=list();$('feed').innerHTML=l.slice(0,st.n).map(post).join('')||`<p style="padding:24px 16px">${st.mode==='auto'&&!auto?'読み込み中です。':'まだ記事がありません。'}</p>`;foot(l);$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===st.mode));$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===st.tab))};
-// 自動タイムライン: 新しい日から順に、同じ日の中ではよく開く書き手を先にして1件ずつ交互に並べる
+const draw=()=>{const l=list();$('feed').innerHTML=l.slice(0,st.n).map(post).join('')||`<p style="padding:24px 16px">${st.mode==='auto'&&!auto?'読み込み中です。':'まだ記事がありません。'}</p>`;foot(l);$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===st.tab))};
+// 予備の記事(auto.json): 新しい日から順に、同じ日の中ではよく開く書き手を先にして1件ずつ交互に並べる
 let autoUpd='';
 const order=l=>{const days=new Map();for(const x of l){const k=(x.date||x.at||'').split('/').map(n=>n.padStart(2,'0')).join('');if(!days.has(k))days.set(k,new Map());const g=days.get(k);if(!g.has(x.source))g.set(x.source,[]);g.get(x.source).push(x)}
 return [...days].sort((a,b)=>a[0]<b[0]?1:-1).flatMap(([,g])=>{const q=[...g].sort((a,b)=>(fav[b[0]]||0)-(fav[a[0]]||0)).map(x=>x[1]),o=[];while(q.some(x=>x.length))for(const x of q)if(x.length)o.push(x.shift());return o})};
-const loadAuto=async()=>{if(auto)return;try{const d=await load('auto.json'),seen=new Set();auto=order([...own0.filter(x=>x.tab!=='sel'),...d.posts]).map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));autoUpd=d.updated}catch(e){auto=null;if(st.mode==='auto')$('feed').innerHTML='<p style="padding:24px 16px">自動の記事を読み込めませんでした。ページを開き直してください。</p>';throw e}};
-const go=async m=>{st={mode:m,tab:st.tab,n:STEP,y:0};draw();panel();scrollTo(0,0);if(m==='auto')try{await loadAuto();if(st.mode==='auto')draw()}catch(e){}};
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===st.mode)return;go(b.dataset.m);keep()});
+const loadAuto=async()=>{if(auto)return;try{const d=await load('auto.json'),seen=new Set();auto=order([...own0,...d.posts]).map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));autoUpd=d.updated}catch(e){auto=null;if(st.mode==='auto')$('feed').innerHTML='<p style="padding:24px 16px">自動の記事を読み込めませんでした。ページを開き直してください。</p>';throw e}};
 const keep=()=>{st.y=scrollY;st.day=day;put(S,'asakan-pos',st)};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st={mode:st.mode,tab:b.dataset.t,n:STEP,y:0};draw();scrollTo(0,0);keep()});
 $('more').addEventListener('click',()=>{const l=list();$('feed').insertAdjacentHTML('beforeend',l.slice(st.n,st.n+STEP).map(post).join(''));st.n+=STEP;foot(l);keep()});
 $('feed').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const p=a.closest('article');const w=p.querySelector('.who b').textContent;if(!read[p.dataset.id]){fav[w]=(fav[w]||0)+1;put(L,'asakan-fav',fav)}read[p.dataset.id]=1;p.classList.add('done');put(L,'asakan-read',read);keep()});
 addEventListener('pagehide',keep);
+// 左スワイプで消す。消した分は次の記事を足して、表示件数を保つ
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const drop=e=>{if(e.dataset.out)return;e.dataset.out=1;gone[e.dataset.id]=1;put(L,'asakan-gone',gone);
+const l=list(),x=l[st.n-1];if(x)$('feed').insertAdjacentHTML('beforeend',post(x));foot(l);keep();
+const end=()=>{e.remove();if(!$('feed').children.length)draw()};if(calm)return end();
+e.style.transition='transform .18s ease-out,opacity .18s';e.style.transform='translateX(-110%)';e.style.opacity=0;
+setTimeout(()=>{e.style.height=e.offsetHeight+'px';e.style.overflow='hidden';e.offsetHeight;e.style.transition='height .16s,padding .16s';e.style.height=e.style.paddingTop=e.style.paddingBottom=0;setTimeout(end,170)},180)};
+let sw=null,moved=false;
+const back=()=>{if(sw&&sw.on){const e=sw.e;e.style.transition='transform .18s,opacity .18s';e.style.transform=e.style.opacity=''}sw=null};
+$('feed').addEventListener('pointerdown',e=>{moved=false;const a=e.target.closest('article');if(a&&e.isPrimary&&e.button===0&&!a.dataset.out)sw={e:a,x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,on:false}});
+$('feed').addEventListener('pointermove',e=>{if(!sw||!e.isPrimary)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+if(!sw.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(dx>-10||Math.abs(dx)<Math.abs(dy)*1.3)return;sw.on=moved=true;sw.e.style.transition='none';try{sw.e.setPointerCapture(e.pointerId)}catch(_){}}
+sw.d=Math.min(0,dx);sw.e.style.transform=`translateX(${sw.d}px)`;sw.e.style.opacity=Math.max(.3,1+sw.d/320)});
+$('feed').addEventListener('pointerup',e=>{if(!sw)return;const {e:a,on,d,t}=sw;if(on&&(d<-90||(d<-36&&e.timeStamp-t<260))){sw=null;drop(a)}else back()});
+$('feed').addEventListener('pointercancel',back);
+$('feed').addEventListener('dragstart',e=>e.preventDefault());
+// スワイプの直後に記事が開かないようにする
+$('feed').addEventListener('click',e=>{if(moved){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
+$('feed').addEventListener('keydown',e=>{if(e.key!=='Delete'&&e.key!=='Backspace')return;const a=e.target.closest('article');if(!a)return;e.preventDefault();const n=a.nextElementSibling;drop(a);n&&n.querySelector('a').focus()});
 // 読み込めない画像は枠ごと消す
 $('feed').addEventListener('error',e=>{if(e.target.className==='pic')e.target.remove()},true);
 const load=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
@@ -90,23 +106,24 @@ regs=sites;own0=mine.posts||[];panel();
 days=days.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort().reverse().slice(0,60);
 const ds=(await Promise.all(days.map(x=>load(`days/${x}.json`).catch(()=>null)))).filter(Boolean),seen=new Set();
 // 登録サイトの記事は、ほかの記事3件ごとに1件はさむ
-const rest=[...ds.flatMap(x=>x.posts||[]),...d.posts],own=own0.filter(x=>x.tab!=='auto'),mix=[];while(rest.length||own.length)mix.push(...own.splice(0,1),...rest.splice(0,3));
+const rest=[...ds.flatMap(x=>x.posts||[]),...d.posts],own=[...own0],mix=[];while(rest.length||own.length)mix.push(...own.splice(0,1),...rest.splice(0,3));
 all=mix.map(x=>({...x,id:x.id||x.url})).filter(x=>x.url&&x.title&&!seen.has(x.url)&&seen.add(x.url));
 const top=ds[0]||d;day=top.date;upd=top.updated;const [y,m,a]=day.split('-').map(Number);$('date').textContent=`${m}月${a}日（${'日月火水木金土'[new Date(y,m-1,a).getDay()]}）`;
-const o=get(S,'asakan-pos');if(o.day===day&&o.n)st={mode:'sel',...o};else if(Date.now()-new Date(y,m-1,a)>4*864e5)st.mode='auto'; // 厳選が3日以上止まっていたら自動から
+const o=get(S,'asakan-pos');if(o.day===day&&o.n)st=o;
+st.mode=Date.now()-new Date(y,m-1,a)>4*864e5?'auto':'sel'; // 毎朝の更新が3日以上止まっていたら、自動で集めた記事に切り替える
 draw();panel();if(st.mode==='auto'){await loadAuto();draw()}if(st.y)scrollTo(0,st.y);
 }).catch(()=>{$('feed').innerHTML='<p style="padding:24px 16px">記事を読み込めませんでした。ページを開き直してください。</p>'});
 // サイト追加: GitHub の Issue として送ると、Actions(add.yml)が記事を取って mine.json に足す
 const REPO='https://github.com/matsuissei/asakan',ask=t=>REPO+'/issues/new?title='+encodeURIComponent(t),say=t=>{$('note').textContent=t};
-let regs=[];const GUIDE={sel:'サイトのトップページか、記事1本のURLを入れてください。新着を毎朝5件まで足します。',auto:'記事の一覧があるページのURLを入れてください。そのページの記事を1日4回読み取ります。'};
-const panel=()=>{const a=st.mode==='auto';$('lab').textContent=`「${a?'自動':'厳選'}」に追加するURL`;say(GUIDE[st.mode]+'「次へ」で開くGitHubの画面で送信すると、2〜3分後に反映されます。');show(regs.filter(x=>!x.tab||x.tab===st.mode))};
+let regs=[];const GUIDE='サイトのトップページか、記事1本のURLを入れてください。「次へ」で開くGitHubの画面で送信すると、2〜3分後に反映されます。';
+const panel=()=>{say(GUIDE);show(regs)};
 const norm=v=>{v=v.trim();if(!v)return null;if(!/^https?:\/\//i.test(v)){if(/^[a-z][a-z0-9+.-]*:/i.test(v))return null;v='https://'+v}try{const u=new URL(v);if(!u.hostname.includes('.')||u.username)return null;u.hash='';return u.href}catch(e){return null}};
 function show(l){$('sites').replaceChildren(...l.map(x=>{const li=document.createElement('li'),d=document.createElement('div'),m=document.createElement('small'),b=document.createElement('a');
 d.textContent=x.name||x.url.replace(/^https?:\/\//,'').replace(/\/$/,'');m.textContent=x.note||'';d.append(m);b.href=ask((x.tab==='auto'?'自動削除 ':'削除 ')+x.url);b.target='_blank';b.rel='noopener';b.textContent='削除';li.append(d,b);return li}))}
 panel();
 $('plus').addEventListener('click',()=>{const o=$('panel').hidden;$('panel').hidden=!o;$('plus').setAttribute('aria-expanded',o);$('plus').textContent=o?'閉じる':'＋ サイト追加';if(o)$('url').focus()});
 $('add').addEventListener('submit',e=>{e.preventDefault();const u=norm($('url').value);if(!u)return say('URLの形を確認してください。例：https://example.com/');
-const a=document.createElement('a');a.href=ask((st.mode==='auto'?'自動追加 ':'追加 ')+u);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();$('url').value='';say('GitHubで送信したら、2〜3分後にこのページを開き直してください。')});
+const a=document.createElement('a');a.href=ask('追加 '+u);a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove();$('url').value='';say('GitHubで送信したら、2〜3分後にこのページを開き直してください。')});
 }
 </script>
 </body></html>
