@@ -1,0 +1,31 @@
+name: 自動タイムラインを更新する
+on:
+  schedule:  # 日本時間 6:23 / 12:23 / 17:23 / 21:23
+    - cron: "23 21,3,8,12 * * *"
+  push:
+    paths: ["feeds.json", "tools/auto.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  actions: write
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/auto.py
+          python3 tools/images.py auto.json
+          git add auto.json
+          git diff --cached --quiet || git commit -qm "自動タイムラインを更新"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep $((i * 3)); done
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      - name: 長く放置しても定期実行が止まらないようにする
+        run: |
+          for w in auto.yml add.yml; do gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable" || true; done
