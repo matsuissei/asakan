@@ -32,21 +32,24 @@
   "added": "2027-01-01",
   "name": "グラビアアイドル速報",
   "feed": "http://blog.livedoor.jp/gravureidolfavorite/index.rdf",
-  "note": "1/1 に5件追加"
+  "note": "1/2 新着なし",
+  "ok": true
  },
  {
   "url": "http://blog.livedoor.jp/kinisoku/",
   "added": "2027-01-01",
   "name": "キニ速",
   "feed": "http://blog.livedoor.jp/kinisoku/index.rdf",
-  "note": "1/1 に5件追加"
+  "note": "1/2 に5件追加",
+  "ok": true
  },
  {
   "url": "http://mens--sokuho.com/",
   "added": "2027-01-01",
   "name": "メンズ速報",
   "feed": "http://mens--sokuho.com/index.rdf",
-  "note": "1/1 に5件追加"
+  "note": "1/2 に5件追加",
+  "ok": true
  },
  {
   "url": "https://tyoieronews.com/",
@@ -65,7 +68,8 @@
   "added": "2027-01-01",
   "name": "VIPPER速報",
   "feed": "http://vippers.jp/index.rdf",
-  "note": "1/1 に5件追加"
+  "note": "1/2 に5件追加",
+  "ok": true
  },
  {
   "url": "https://news.tokimeki-s.com/",
@@ -85,6 +89,7 @@
   "added": "2027-01-01",
   "name": "大物Youtubeｒ速報",
   "feed": "https://oomonoyoutubersokuhou.blogo.jp/index.rdf",
-  "note": "1/1 に3件追加"
+  "note": "1/2 に3件追加",
+  "ok": true
  }
 ]
