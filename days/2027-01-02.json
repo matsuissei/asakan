@@ -1,366 +1,42 @@
-{
-"date": "2027-01-02",
-"updated": "2027年1月2日 13時59分",
-"posts": [
-{
-"k": "news",
-"source": "NHK",
-"via": "",
-"date": "2027/1/2",
-"title": "【速報中】アメリカとイスラエル イランを攻撃 イラン側も報復",
-"sum": "",
-"url": "https://news.web.nhk/newsweb/na/nd-20270102de00263"
-},
-{
-"k": "news",
-"source": "ウェザーニュース",
-"via": "",
-"date": "2027/1/1",
-"title": "明日1月2日(土)の天気予報 正月2日目も寒波続く 日本海側は大雪・吹雪に警戒",
-"sum": "日本海側は断続的に雪。関東は晴れるが風が冷たく、真冬の体感に。",
-"url": "https://weathernews.jp/news/202701/010111/"
-},
-{
-"k": "blog",
-"source": "Konifar's ZATSU",
-"via": "はてなブログ",
-"date": "2024/12/7",
-"title": "提案前の頭出しでチューニングする",
-"sum": "提案の前に関係者へ下書きを見せ、懸念を先に拾っておく進め方。",
-"url": "https://konifar-zatsu.hatenadiary.jp/entry/2024/12/07/193433"
-},
-{
-"k": "talk",
-"source": "Togetter",
-"via": "",
-"date": "2027/1/1",
-"title": "元ニートが障害者雇用で5年働き「生きるのって簡単。自炊と家事と仕事だけで満足できる」と悟ったことを書いたはてな匿名ダイアリーに共感が集まる",
-"sum": "元ニートが働いて5年。人と比べない暮らしの満足に共感が集まる。",
-"url": "https://togetter.com/li/2793570"
-},
-{
-"k": "toushi",
-"source": "時事通信",
-"via": "Yahoo!ファイナンス",
-"date": "2027/1/1",
-"title": "〔米株式〕ダウ続落、一時700ドル超安＝原油高や金利上昇が重荷（31日）☆差替",
-"sum": "ダウは441ドル安の4万9520ドル。年間では約3%の上昇。",
-"url": "https://finance.yahoo.co.jp/news/detail/4d4e454e7978612168cbf73f5b5998e5e2f8ee79"
-},
-{
-"k": "news",
-"source": "NHK",
-"via": "",
-"date": "2027/1/2",
-"title": "【交通影響】空の便 一部が欠航 新幹線も運転取りやめ可能性",
-"sum": "東北・山形・秋田新幹線に遅れや運休の可能性。空の便も一部欠航。",
-"url": "https://news.web.nhk/newsweb/na/nd-20270102de00222"
-},
-{
-"k": "talk",
-"source": "a null-sensei（GOROman）",
-"via": "note",
-"date": "2027/1/1",
-"title": "AI時代の生存戦略ではなく、妖怪化しない戦略",
-"sum": "AIで強みが薄れた時、意固地になり更新を止める「妖怪化」を避ける話。",
-"url": "https://note.com/goroman/n/n6716ea83390b"
-},
-{
-"k": "geino",
-"source": "シネマトゥデイ",
-"via": "",
-"date": "2027/1/1",
-"title": "実写『シティーハンター2』水色ジャケット＆赤Tのリョウ！元旦アート公開　2027年4月10日配信決定",
-"sum": "鈴木亮平主演の続編がNetflixで4月10日配信。新ビジュアルも公開。",
-"url": "https://www.cinematoday.jp/news/N0158803"
-},
-{
-"k": "blog",
-"source": "役に立つかは別として",
-"via": "はてなブログ",
-"date": "2026/12/20",
-"title": "AIはあなたの代わりに人生を体験してくれない",
-"sum": "何をAIに任せ、何を自分でやるか。体験は自分で積むしかないという話。",
-"url": "https://www.saki-imamura.work/entry/how-to-ulitize-AI"
-},
-{
-"k": "news",
-"source": "coki",
-"via": "",
-"date": "2027/1/1",
-"title": "2027年1月から変わるお金、上がるもの下がるもの 佐川は13.8%値上げ、dカードは還元半減、家計に一番効くのは",
-"sum": "宅配便、カード還元、iDeCoなど1月から変わる家計の費用を整理。",
-"url": "https://coki.jp/article/column/105293/"
-},
-{
-"k": "blog",
-"source": "teruyastarはかく語りき",
-"via": "はてなブログ",
-"date": "2018/7/6",
-"title": "なぜふわっとした仕事を具体的なタスクに落とし込める人が少ないのか",
-"sum": "",
-"url": "https://teruyastar.hatenablog.com/entry/2018/07/06/131509"
-},
-{
-"k": "toushi",
-"source": "共同通信",
-"via": "Yahoo!ニュース",
-"date": "2027/1/1",
-"title": "NY円、163円近辺（共同通信）",
-"sum": "",
-"url": "https://news.yahoo.co.jp/articles/89c9e62fc32760d5d4e955c2d488384793e60b05"
-},
-{
-"k": "talk",
-"source": "増田",
-"via": "はてな匿名ダイアリー",
-"date": "2026/12/31",
-"title": "部下が自分のことを大谷翔平だと思ってる",
-"sum": "できる部下に打席を多く回す上司が、「公平」を求める声の本音を考える。",
-"url": "https://anond.hatelabo.jp/20261231210943"
-},
-{
-"k": "geino",
-"source": "オリコンニュース",
-"via": "",
-"date": "2027/1/2",
-"title": "【関西・年始特番】岡村隆史、アイドルと“SNSバズ”ダンスを披露 新春『花の駐在さん』",
-"sum": "2日正午からABCテレビで放送。『VIVANT』をもじった騒動を描く。",
-"url": "https://www.oricon.co.jp/news/2503521/full/"
-},
-{
-"k": "blog",
-"source": "頭の上にミカンをのせる",
-"via": "はてなブログ",
-"date": "2027/1/1",
-"title": "『BLEACH 千年血戦篇』アニメ　45話あたりから原作と全く違う展開で？？？となりつつもめちゃくちゃおもしろかった",
-"sum": "原作と違う展開に戸惑いながらも面白く見た、アニメ版の感想。",
-"url": "https://www.tyoshiki.com/entry/2027/01/01/220659"
-},
-{
-"k": "news",
-"source": "Yahoo!ニュース",
-"via": "",
-"date": "2027/1/1",
-"title": "米 カナダ車関税35%に引き上げへ",
-"sum": "",
-"url": "https://news.yahoo.co.jp/pickup/6608463?source=rss"
-},
-{
-"k": "blog",
-"source": "モヒカン技術ブログ",
-"via": "はてなブログ",
-"date": "2026/8/5",
-"title": "仕事で成果を出すには「図々しさ」が必要そう",
-"sum": "仕事の経験を振り返り、少しの図々しさが成果につながると考える。",
-"url": "https://blog.pinkumohikan.com/entry/gianism-for-working"
-},
-{
-"k": "toushi",
-"source": "Yahoo!ニュース",
-"via": "",
-"date": "2027/1/1",
-"title": "こどもNISAスタート 年間60万円",
-"sum": "",
-"url": "https://news.yahoo.co.jp/pickup/6608413?source=rss"
-},
-{
-"k": "talk",
-"source": "Togetter",
-"via": "",
-"date": "2027/1/1",
-"title": "ドイツの大晦日名物「名前を言ってはいけないドーナツ」を紹介したら現地ユーザーによる呼称戦争が勃発←ドイツにも「今川焼き論争」があったのかと興味津々な日本人たち",
-"sum": "ドーナツの呼び名でドイツ人が論争。今川焼きにそっくりと話題に。",
-"url": "https://togetter.com/li/2793334"
-},
-{
-"k": "geino",
-"source": "シネマトゥデイ",
-"via": "",
-"date": "2027/1/1",
-"title": "「相棒」復帰の“6代目”神戸尊とは　杉下右京との軌跡を徹底解説",
-"sum": "及川光博演じる神戸尊が相棒に復帰。右京との出会いから別れまで。",
-"url": "https://www.cinematoday.jp/news/N0158831"
-},
-{
-"k": "blog",
-"source": "四十歳の日記",
-"via": "はてなブログ",
-"date": "2027/1/1",
-"title": "41歳の米国株ポートフォリオ",
-"sum": "米国株が中心の、自分の資産の中身を記した年始の記録。",
-"url": "https://wakaiojisan.hatenablog.com/entry/2027/01/01/41%E6%AD%B3%E3%81%AE%E7%B1%B3%E5%9B%BD%E6%A0%AA%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA"
-},
-{
-"k": "news",
-"source": "CNET Japan",
-"via": "",
-"date": "2026/12/31",
-"title": "au・UQ mobile・povo、子ども向けフィルタリングを予告なく停止　再開未定",
-"sum": "",
-"url": "https://japan.cnet.com/article/35257176/"
-},
-{
-"k": "blog",
-"source": "Books&Apps",
-"via": "",
-"date": "2026/9/30",
-"title": "私たちは少し、”整理整頓”を舐めているのではないだろうか",
-"sum": "",
-"url": "https://blog.tinect.jp/?p=91520"
-},
-{
-"k": "toushi",
-"source": "OANDA",
-"via": "",
-"date": "2026/12/31",
-"title": "ドル/円見通し(為替/FX ニュース )：東京午後に162.04円まで急落、戻り鈍く0.35円の下落(2026年12月31日)",
-"sum": "30日のドル円の値動き。薄商いの中、介入警戒の売りで一時162円台前半。",
-"url": "https://www.oanda.jp/lab-education/market_news/report_usdjpy_20261231/"
-},
-{
-"k": "talk",
-"source": "こやじま",
-"via": "note",
-"date": "2026/12/31",
-"title": "大企業を辞めてFDEを一年やってみた【2026年振り返り】",
-"sum": "少人数で食品輸出SaaSを作った1年。要件に正解はないなど3つの学び。",
-"url": "https://note.com/koyaaarr/n/n8f04fe9ebc08"
-},
-{
-"k": "geino",
-"source": "堀井憲一郎",
-"via": "Yahoo!ニュース エキスパート",
-"date": "2027/1/1",
-"title": "「紅白歌合戦」最も長い歌唱はピンクレディー5分59秒 では歌唱1分55秒とやたら短かったグループは（堀井憲一郎）",
-"sum": "",
-"url": "https://news.yahoo.co.jp/expert/articles/105c209954d7cf07b06d7fdd452c57fae71c8345"
-},
-{
-"k": "blog",
-"source": "サーモン、スライスオニオン、ブラックオリーブ、ケッパー",
-"via": "はてなブログ",
-"date": "2026/12/19",
-"title": "今年も来年も気になったものは飛び込むのがベスト",
-"sum": "交換日記やアートバーなど、今年飛び込んでよかったことの振り返り。",
-"url": "https://www.cheriovodka.com/entry/2026/12/19/224204"
-},
-{
-"k": "news",
-"source": "47NEWS",
-"via": "",
-"date": "2027/1/1",
-"title": "【速報】中国恒大集団の中核子会社が破産",
-"sum": "",
-"url": "https://www.47news.jp/15459578.html"
-},
-{
-"k": "blog",
-"source": "運河",
-"via": "はてなブログ",
-"date": "2026/5/8",
-"title": "ブログを書いて良かったと思うことが増えた",
-"sum": "1か月ほど更新が減った後、ブログを続けてよかった理由を考える。",
-"url": "https://uiuret.hatenablog.com/entry/2026/05/08/063853"
-},
-{
-"k": "toushi",
-"source": "Yahoo!ニュース",
-"via": "",
-"date": "2027/1/1",
-"title": "経済3団体首脳 2027年の展望語る",
-"sum": "",
-"url": "https://news.yahoo.co.jp/pickup/6608445?source=rss"
-},
-{
-"k": "talk",
-"source": "石井公二",
-"via": "デイリーポータルZ",
-"date": "2027/1/1",
-"title": "いろいろなチェーン店のオードブルが共演する夢のパーティー開催！",
-"sum": "バーミヤンや成城石井などのオードブルを持ち寄った年末パーティー。",
-"url": "https://dailyportalz.jp/kiji/chain-restaurant-party-platter-dream"
-},
-{
-"k": "geino",
-"source": "シネマトゥデイ",
-"via": "",
-"date": "2027/1/1",
-"title": "舞台「千と千尋の神隠し」7名の千尋役ビジュアル一挙公開！",
-"sum": "橋本環奈、上白石萌音ら7人。3月からの明治座公演では3人が初の千尋役。",
-"url": "https://www.cinematoday.jp/news/N0158819"
-},
-{
-"k": "blog",
-"source": "kansou",
-"via": "はてなブログ",
-"date": "2025/9/15",
-"title": "米津玄師『IRIS OUT』脳みそ溶けちゃうよ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜",
-"sum": "米津玄師『IRIS OUT』の音を、大げさなほどの熱量でほめる感想。",
-"url": "https://www.kansou-blog.jp/entry/2025/09/15/172949"
-},
-{
-"k": "news",
-"source": "ロイター",
-"via": "Yahoo!ニュース",
-"date": "2027/1/1",
-"title": "数億台のiPhoneに攻撃リスクか、ハッカーがiOS脆弱性狙う＝専門家（ロイター）",
-"sum": "",
-"url": "https://news.yahoo.co.jp/articles/31f923edea96d123f389a8af6099dc82deaf6071"
-},
-{
-"k": "blog",
-"source": "ベンチャー役員三界に家なし",
-"via": "はてなブログ",
-"date": "2017/4/21",
-"title": "リーダーは自己成長をかんがえなくてよい？",
-"sum": "ミスターミニット社長が書いた、現場のリーダー論の本を読んだ感想。",
-"url": "https://grand-bishop.hatenadiary.org/entry/20170421"
-},
-{
-"k": "talk",
-"source": "sonatard",
-"via": "しずかなインターネット",
-"date": "2027/1/1",
-"title": "株式会社Stackの2026年開発体制の振り返り",
-"sum": "AI開発が本格化した年に、テストやリリースの速度と安定性を高めた記録。",
-"url": "https://sizu.me/sonatard/posts/w8wxxzo2cmm3"
-},
-{
-"k": "blog",
-"source": "言いたいことがなにもない",
-"via": "はてなブログ",
-"date": "2016/2/15",
-"title": "娘が2歳になった",
-"sum": "2歳の誕生日を、家族でパンケーキを焼いて祝った日の記録。",
-"url": "https://mtakano.hatenablog.com/entry/2016/02/15/234331"
-},
-{
-"k": "blog",
-"source": "ふろむだ＠分裂勘違い君劇場",
-"via": "はてなブログ",
-"date": "2017/5/20",
-"title": "２倍成人式(40歳)：年相応の大人になれたかどうかのチェックリスト",
-"sum": "40歳で年相応の大人になれたかを確かめる、チェックリスト。",
-"url": "https://fromdusktildawn.hatenablog.com/entry/2017/05/20/155611"
-},
-{
-"k": "talk",
-"source": "Togetter",
-"via": "",
-"date": "2027/1/1",
-"title": "コンビニの棚に人の目をくぐり抜けて陳列されたエラーおにぎりが一つ「こんなことあるんだな」「斬新すぎるだろ」",
-"sum": "",
-"url": "https://togetter.com/li/2793410"
-},
-{
-"k": "blog",
-"source": "幸せに生きるための、たった1000のこと",
-"via": "はてなブログ",
-"date": "2027/1/2",
-"title": "2027年はどうなる？どう生きる？",
-"sum": "AI一色の2026年を振り返り、制御できない変化を楽しむ構えを語る。",
-"url": "https://www.only1000things.com/entry/2027/01/02/063135"
-}
-]
-}
+{"date": "2027-01-02", "updated": "2027年1月2日 13時59分", "posts":[
+{"k": "news", "source": "NHK", "via": "", "date": "2027/1/2", "title": "【速報中】アメリカとイスラエル イランを攻撃 イラン側も報復", "sum": "", "url": "https://news.web.nhk/newsweb/na/nd-20270102de00263", "img": "https://imgu.web.nhk/news/u/news/nd/kiji/20270102de00263/20270102de00263_E0000326558_1_l.jpg"},
+{"k": "news", "source": "ウェザーニュース", "via": "", "date": "2027/1/1", "title": "明日1月2日(土)の天気予報 正月2日目も寒波続く 日本海側は大雪・吹雪に警戒", "sum": "日本海側は断続的に雪。関東は晴れるが風が冷たく、真冬の体感に。", "url": "https://weathernews.jp/news/202701/010111/", "img": "https://gvs.weathernews.jp/s/topics/img/202701/202701010111_top_img_A.png?1798787393"},
+{"k": "blog", "source": "Konifar's ZATSU", "via": "はてなブログ", "date": "2024/12/7", "title": "提案前の頭出しでチューニングする", "sum": "提案の前に関係者へ下書きを見せ、懸念を先に拾っておく進め方。", "url": "https://konifar-zatsu.hatenadiary.jp/entry/2024/12/07/193433", "img": "https://ogimage.blog.st-hatena.com/6653812171394033897/6802418398309727924/1733569699"},
+{"k": "talk", "source": "Togetter", "via": "", "date": "2027/1/1", "title": "元ニートが障害者雇用で5年働き「生きるのって簡単。自炊と家事と仕事だけで満足できる」と悟ったことを書いたはてな匿名ダイアリーに共感が集まる", "sum": "元ニートが働いて5年。人と比べない暮らしの満足に共感が集まる。", "url": "https://togetter.com/li/2793570", "img": "https://s.tgstc.com/ogp3/eb99367622fc217f5dcdd04a127f8243-1200x630.jpeg"},
+{"k": "toushi", "source": "時事通信", "via": "Yahoo!ファイナンス", "date": "2027/1/1", "title": "〔米株式〕ダウ続落、一時700ドル超安＝原油高や金利上昇が重荷（31日）☆差替", "sum": "ダウは441ドル安の4万9520ドル。年間では約3%の上昇。", "url": "https://finance.yahoo.co.jp/news/detail/4d4e454e7978612168cbf73f5b5998e5e2f8ee79", "img": "https://s.yimg.jp/images/finance/common/image/ogp.png"},
+{"k": "news", "source": "NHK", "via": "", "date": "2027/1/2", "title": "【交通影響】空の便 一部が欠航 新幹線も運転取りやめ可能性", "sum": "東北・山形・秋田新幹線に遅れや運休の可能性。空の便も一部欠航。", "url": "https://news.web.nhk/newsweb/na/nd-20270102de00222", "img": "https://imgu.web.nhk/news/u/news/nd/kiji/20270102de00222/20270102de00222_E0000326295_1_l.jpg"},
+{"k": "talk", "source": "a null-sensei（GOROman）", "via": "note", "date": "2027/1/1", "title": "AI時代の生存戦略ではなく、妖怪化しない戦略", "sum": "AIで強みが薄れた時、意固地になり更新を止める「妖怪化」を避ける話。", "url": "https://note.com/goroman/n/n6716ea83390b", "img": "https://assets.st-note.com/production/uploads/images/359676812/rectangle_large_type_2_7a725013e996a013e8c09b19646216ad.png?fit=bounds&quality=85&width=1280"},
+{"k": "geino", "source": "シネマトゥデイ", "via": "", "date": "2027/1/1", "title": "実写『シティーハンター2』水色ジャケット＆赤Tのリョウ！元旦アート公開　2027年4月10日配信決定", "sum": "鈴木亮平主演の続編がNetflixで4月10日配信。新ビジュアルも公開。", "url": "https://www.cinematoday.jp/news/N0158803", "img": "https://img.cinematoday.jp/a/pjkhxFGE7gZN/_size_r1200x630/_v_1798489762/main.jpg"},
+{"k": "blog", "source": "役に立つかは別として", "via": "はてなブログ", "date": "2026/12/20", "title": "AIはあなたの代わりに人生を体験してくれない", "sum": "何をAIに任せ、何を自分でやるか。体験は自分で積むしかないという話。", "url": "https://www.saki-imamura.work/entry/how-to-ulitize-AI", "img": "https://cdn.image.st-hatena.com/image/scale/dfba40d6e45ba63659701d3f07960a4e74204533/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fs%2Fsakiimamura%2F20261220%2F20261220191147.jpg"},
+{"k": "news", "source": "coki", "via": "", "date": "2027/1/1", "title": "2027年1月から変わるお金、上がるもの下がるもの 佐川は13.8%値上げ、dカードは還元半減、家計に一番効くのは", "sum": "宅配便、カード還元、iDeCoなど1月から変わる家計の費用を整理。", "url": "https://coki.jp/article/column/105293/", "img": "https://coki.jp/wp-content/uploads/2027/01/enecho-support.jpg"},
+{"k": "blog", "source": "teruyastarはかく語りき", "via": "はてなブログ", "date": "2018/7/6", "title": "なぜふわっとした仕事を具体的なタスクに落とし込める人が少ないのか", "sum": "", "url": "https://teruyastar.hatenablog.com/entry/2018/07/06/131509", "img": "https://ogimage.blog.st-hatena.com/10328537792369756657/10257846132598542442/1535742057"},
+{"k": "toushi", "source": "共同通信", "via": "Yahoo!ニュース", "date": "2027/1/1", "title": "NY円、163円近辺（共同通信）", "sum": "", "url": "https://news.yahoo.co.jp/articles/89c9e62fc32760d5d4e955c2d488384793e60b05", "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20270101-00000031-kyodonews-000-3-view.jpg?exp=10800"},
+{"k": "talk", "source": "増田", "via": "はてな匿名ダイアリー", "date": "2026/12/31", "title": "部下が自分のことを大谷翔平だと思ってる", "sum": "できる部下に打席を多く回す上司が、「公平」を求める声の本音を考える。", "url": "https://anond.hatelabo.jp/20261231210943", "img": "https://anond.hatelabo.jp/og/20261231210943/da431e48837a.png"},
+{"k": "geino", "source": "オリコンニュース", "via": "", "date": "2027/1/2", "title": "【関西・年始特番】岡村隆史、アイドルと“SNSバズ”ダンスを披露 新春『花の駐在さん』", "sum": "2日正午からABCテレビで放送。『VIVANT』をもじった騒動を描く。", "url": "https://www.oricon.co.jp/news/2503521/full/", "img": "https://contents.oricon.co.jp/upimg/news/2504000/2503521/20261231_102631_p_o_65570851.jpg"},
+{"k": "blog", "source": "頭の上にミカンをのせる", "via": "はてなブログ", "date": "2027/1/1", "title": "『BLEACH 千年血戦篇』アニメ　45話あたりから原作と全く違う展開で？？？となりつつもめちゃくちゃおもしろかった", "sum": "原作と違う展開に戸惑いながらも面白く見た、アニメ版の感想。", "url": "https://www.tyoshiki.com/entry/2027/01/01/220659", "img": "https://cdn.image.st-hatena.com/image/scale/6f2c605a8f2b9e7275e5b6890dd2a699c853de4d/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Ft%2Ftyoshiki%2F20270101%2F20270101220606.png"},
+{"k": "news", "source": "Yahoo!ニュース", "via": "", "date": "2027/1/1", "title": "米 カナダ車関税35%に引き上げへ", "sum": "", "url": "https://news.yahoo.co.jp/pickup/6608463?source=rss", "img": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/ad2389cc63eef1bfb54be35cc36d3fc3c0ca42ebc9578e99d64bc3014ae951f8.jpg"},
+{"k": "blog", "source": "モヒカン技術ブログ", "via": "はてなブログ", "date": "2026/8/5", "title": "仕事で成果を出すには「図々しさ」が必要そう", "sum": "仕事の経験を振り返り、少しの図々しさが成果につながると考える。", "url": "https://blog.pinkumohikan.com/entry/gianism-for-working", "img": "https://ogimage.blog.st-hatena.com/13355765958053239993/14945776032056251527/1785934593"},
+{"k": "toushi", "source": "Yahoo!ニュース", "via": "", "date": "2027/1/1", "title": "こどもNISAスタート 年間60万円", "sum": "", "url": "https://news.yahoo.co.jp/pickup/6608413?source=rss", "img": "https://s.yimg.jp/images/news-web/versions/20261225-3c79bfb/all/images/ogp_default.png"},
+{"k": "talk", "source": "Togetter", "via": "", "date": "2027/1/1", "title": "ドイツの大晦日名物「名前を言ってはいけないドーナツ」を紹介したら現地ユーザーによる呼称戦争が勃発←ドイツにも「今川焼き論争」があったのかと興味津々な日本人たち", "sum": "ドーナツの呼び名でドイツ人が論争。今川焼きにそっくりと話題に。", "url": "https://togetter.com/li/2793334", "img": "https://s.tgstc.com/ogp3/332611dd9d1a3a0f06fc219597d04b6c-1200x630.jpeg"},
+{"k": "geino", "source": "シネマトゥデイ", "via": "", "date": "2027/1/1", "title": "「相棒」復帰の“6代目”神戸尊とは　杉下右京との軌跡を徹底解説", "sum": "及川光博演じる神戸尊が相棒に復帰。右京との出会いから別れまで。", "url": "https://www.cinematoday.jp/news/N0158831", "img": "https://img.cinematoday.jp/a/LPQLqiDgRb_h/_size_r1200x630/_v_1798575756/main.jpg"},
+{"k": "blog", "source": "四十歳の日記", "via": "はてなブログ", "date": "2027/1/1", "title": "41歳の米国株ポートフォリオ", "sum": "米国株が中心の、自分の資産の中身を記した年始の記録。", "url": "https://wakaiojisan.hatenablog.com/entry/2027/01/01/41%E6%AD%B3%E3%81%AE%E7%B1%B3%E5%9B%BD%E6%A0%AA%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA", "img": "https://ogimage.blog.st-hatena.com/10328537792365079093/14729835035364281788/1798760873"},
+{"k": "news", "source": "CNET Japan", "via": "", "date": "2026/12/31", "title": "au・UQ mobile・povo、子ども向けフィルタリングを予告なく停止　再開未定", "sum": "", "url": "https://japan.cnet.com/article/35257176/", "img": "https://japan.cnet.com/storage/2026/12/31/2f0ac7c12e3b81eb67d3ea77255ca86c/au_filter-large.jpg"},
+{"k": "blog", "source": "Books&Apps", "via": "", "date": "2026/9/30", "title": "私たちは少し、”整理整頓”を舐めているのではないだろうか", "sum": "", "url": "https://blog.tinect.jp/?p=91520", "img": "https://blog.tinect.jp/wp-content/uploads/2026/09/2129785534af55dbdcc6fb92e955c1e3.jpg"},
+{"k": "toushi", "source": "OANDA", "via": "", "date": "2026/12/31", "title": "ドル/円見通し(為替/FX ニュース )：東京午後に162.04円まで急落、戻り鈍く0.35円の下落(2026年12月31日)", "sum": "30日のドル円の値動き。薄商いの中、介入警戒の売りで一時162円台前半。", "url": "https://www.oanda.jp/lab-education/market_news/report_usdjpy_20261231/", "img": "https://storage.googleapis.com/oanda-prod-asne1-oj-jp-wordpress/2026/12/report_usdjpy_20261231-20261231081334.png"},
+{"k": "talk", "source": "こやじま", "via": "note", "date": "2026/12/31", "title": "大企業を辞めてFDEを一年やってみた【2026年振り返り】", "sum": "少人数で食品輸出SaaSを作った1年。要件に正解はないなど3つの学び。", "url": "https://note.com/koyaaarr/n/n8f04fe9ebc08", "img": "https://assets.st-note.com/production/uploads/images/359165423/rectangle_large_type_2_d3a0becd5020a2586e1f1f8fd4554678.jpg?fit=bounds&quality=85&width=1280"},
+{"k": "geino", "source": "堀井憲一郎", "via": "Yahoo!ニュース エキスパート", "date": "2027/1/1", "title": "「紅白歌合戦」最も長い歌唱はピンクレディー5分59秒 では歌唱1分55秒とやたら短かったグループは（堀井憲一郎）", "sum": "", "url": "https://news.yahoo.co.jp/expert/articles/105c209954d7cf07b06d7fdd452c57fae71c8345", "img": "https://newsatcl-pctr.c.yimg.jp/t/iwiz-yn/rpr/horiikenichiro/02800145/title-1798749502707.jpeg?exp=10800"},
+{"k": "blog", "source": "サーモン、スライスオニオン、ブラックオリーブ、ケッパー", "via": "はてなブログ", "date": "2026/12/19", "title": "今年も来年も気になったものは飛び込むのがベスト", "sum": "交換日記やアートバーなど、今年飛び込んでよかったことの振り返り。", "url": "https://www.cheriovodka.com/entry/2026/12/19/224204", "img": "https://cdn.image.st-hatena.com/image/scale/ac5504a38a9b4d3fbbb157e09edc20421197e9fd/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2FM%2FMarikoAsai%2F20261219%2F20261219223347.jpg"},
+{"k": "news", "source": "47NEWS", "via": "", "date": "2027/1/1", "title": "【速報】中国恒大集団の中核子会社が破産", "sum": "", "url": "https://www.47news.jp/15459578.html", "img": "https://img.cf.47news.jp/static/renewal/common/img/thumb_large.png"},
+{"k": "blog", "source": "運河", "via": "はてなブログ", "date": "2026/5/8", "title": "ブログを書いて良かったと思うことが増えた", "sum": "1か月ほど更新が減った後、ブログを続けてよかった理由を考える。", "url": "https://uiuret.hatenablog.com/entry/2026/05/08/063853", "img": "https://cdn.image.st-hatena.com/image/scale/5de8f179c1751e5f3b222ebe30d399f32e37f910/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fu%2Fuiureo%2F20260327%2F20260327163605.jpg"},
+{"k": "toushi", "source": "Yahoo!ニュース", "via": "", "date": "2027/1/1", "title": "経済3団体首脳 2027年の展望語る", "sum": "", "url": "https://news.yahoo.co.jp/pickup/6608445?source=rss", "img": "https://news-pctr.c.yimg.jp/t/news-topics/images/tpc/2027/1/1/78415fdaed00214178124cbe05b0796b8cc52daf42f2c57c943f9525dd97d72b.jpg"},
+{"k": "talk", "source": "石井公二", "via": "デイリーポータルZ", "date": "2027/1/1", "title": "いろいろなチェーン店のオードブルが共演する夢のパーティー開催！", "sum": "バーミヤンや成城石井などのオードブルを持ち寄った年末パーティー。", "url": "https://dailyportalz.jp/kiji/chain-restaurant-party-platter-dream", "img": "https://dailyportalz.jp/application/files/thumbnails/width1280/8417/9821/5919/288f7db2ad799bd6efc87279ed51ed1f.jpg"},
+{"k": "geino", "source": "シネマトゥデイ", "via": "", "date": "2027/1/1", "title": "舞台「千と千尋の神隠し」7名の千尋役ビジュアル一挙公開！", "sum": "橋本環奈、上白石萌音ら7人。3月からの明治座公演では3人が初の千尋役。", "url": "https://www.cinematoday.jp/news/N0158819", "img": "https://img.cinematoday.jp/a/ESbSRfWbe3zb/_size_r1200x630/_v_1798563276/main.jpg"},
+{"k": "blog", "source": "kansou", "via": "はてなブログ", "date": "2025/9/15", "title": "米津玄師『IRIS OUT』脳みそ溶けちゃうよ〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜", "sum": "米津玄師『IRIS OUT』の音を、大げさなほどの熱量でほめる感想。", "url": "https://www.kansou-blog.jp/entry/2025/09/15/172949", "img": "https://cdn.image.st-hatena.com/image/scale/9acec455ff00f9138f2b9f6f5f1a3a0a7739caaa/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F51%2BE4iwE36L._SL500_.jpg"},
+{"k": "news", "source": "ロイター", "via": "Yahoo!ニュース", "date": "2027/1/1", "title": "数億台のiPhoneに攻撃リスクか、ハッカーがiOS脆弱性狙う＝専門家（ロイター）", "sum": "", "url": "https://news.yahoo.co.jp/articles/31f923edea96d123f389a8af6099dc82deaf6071", "img": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20270101-00000005-reut-000-1-view.jpg?exp=10800"},
+{"k": "blog", "source": "ベンチャー役員三界に家なし", "via": "はてなブログ", "date": "2017/4/21", "title": "リーダーは自己成長をかんがえなくてよい？", "sum": "ミスターミニット社長が書いた、現場のリーダー論の本を読んだ感想。", "url": "https://grand-bishop.hatenadiary.org/entry/20170421", "img": "https://cdn.image.st-hatena.com/image/scale/b201af40309b3825a051deb7ef1c6dbe146158f2/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fg%2Fgrand_bishop%2F20170131%2F20170131010229.jpg"},
+{"k": "talk", "source": "sonatard", "via": "しずかなインターネット", "date": "2027/1/1", "title": "株式会社Stackの2026年開発体制の振り返り", "sum": "AI開発が本格化した年に、テストやリリースの速度と安定性を高めた記録。", "url": "https://sizu.me/sonatard/posts/w8wxxzo2cmm3", "img": "https://sizu.me/api/og-image/489cd759658a?avatarUrl=https%3A%2F%2Fr2.sizu.me%2Fusers%2F1084%2Favatar.jpeg%3Fv%3D1700033920405&theme=user&username=sonatard"},
+{"k": "blog", "source": "言いたいことがなにもない", "via": "はてなブログ", "date": "2016/2/15", "title": "娘が2歳になった", "sum": "2歳の誕生日を、家族でパンケーキを焼いて祝った日の記録。", "url": "https://mtakano.hatenablog.com/entry/2016/02/15/234331", "img": "https://ogimage.blog.st-hatena.com/13208692334729887922/10328537792363483949/1455548355"},
+{"k": "blog", "source": "ふろむだ＠分裂勘違い君劇場", "via": "はてなブログ", "date": "2017/5/20", "title": "２倍成人式(40歳)：年相応の大人になれたかどうかのチェックリスト", "sum": "40歳で年相応の大人になれたかを確かめる、チェックリスト。", "url": "https://fromdusktildawn.hatenablog.com/entry/2017/05/20/155611", "img": "https://ogimage.blog.st-hatena.com/13208692334729898734/10328749687249928720/1495368472"},
+{"k": "talk", "source": "Togetter", "via": "", "date": "2027/1/1", "title": "コンビニの棚に人の目をくぐり抜けて陳列されたエラーおにぎりが一つ「こんなことあるんだな」「斬新すぎるだろ」", "sum": "", "url": "https://togetter.com/li/2793410", "img": "https://s.tgstc.com/ogp3/25d1da3acb15fee69a4d371ff27a1e46-1200x630.jpeg"},
+{"k": "blog", "source": "幸せに生きるための、たった1000のこと", "via": "はてなブログ", "date": "2027/1/2", "title": "2027年はどうなる？どう生きる？", "sum": "AI一色の2026年を振り返り、制御できない変化を楽しむ構えを語る。", "url": "https://www.only1000things.com/entry/2027/01/02/063135", "img": "https://cdn.image.st-hatena.com/image/scale/95de2136fbfb20263f239a9315b51f8f461014e8/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2FS%2FSeshio-Researcher%2F20270102%2F20270102062730.png"}
+]}
